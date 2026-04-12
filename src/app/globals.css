@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+@theme {
+  --color-mint: #e6fcf5;
+  --color-mint-dark: #20c997;
+  --color-ocean: #e7f5ff;
+  --color-ocean-dark: #339af0;
+  --color-sand: #fdfbf7;
+  --color-sand-dark: #e5e5e5;
+  --color-slate-text: #1e293b;
+  --color-slate-muted: #64748b;
+  
+  --radius-xl: 1.5rem;
+  --radius-2xl: 2rem;
+}
+
+:root {
+  --background: #fdfbf7;
+  --foreground: #1e293b;
+  --card: #ffffff;
+  --border: #e5e5e5;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0f172a;
+    --foreground: #f1f5f9;
+    --card: #1e293b;
+    --border: #334155;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+input[type="range"] {
+  accent-color: var(--color-mint-dark);
+}
