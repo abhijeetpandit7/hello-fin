@@ -70,8 +70,7 @@ steps:
       - --max-instances=10
       - --memory=512Mi
       - --cpu=1
-      # Inject the API key from Secret Manager at runtime (never baked into image)
-      - --set-secrets=GOOGLE_GENERATIVE_AI_API_KEY=GOOGLE_GENERATIVE_AI_API_KEY:latest
+      # Note: GOOGLE_GENERATIVE_AI_API_KEY not needed for Vertex AI (uses IAM)
 
 images:
   - $_REGISTRY/$_SERVICE:$SHORT_SHA

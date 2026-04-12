@@ -1,6 +1,11 @@
-import { GoogleGenerativeAI } from '@google/generative-ai';
+import { VertexAI } from '@google-cloud/vertexai';
 
-const apiKey = process.env.GOOGLE_GENERATIVE_AI_API_KEY || '';
-const genAI = new GoogleGenerativeAI(apiKey);
+const project = process.env.GOOGLE_CLOUD_PROJECT || '';
+const location = process.env.GOOGLE_CLOUD_LOCATION || 'asia-south2';
 
-export const model = genAI.getGenerativeModel({ model: 'gemini-2.0-flash' });
+const vertex_ai = new VertexAI({ project: project, location: location });
+
+// Instantiate the model
+export const model = vertex_ai.getGenerativeModel({
+  model: 'gemini-1.5-flash',
+});
